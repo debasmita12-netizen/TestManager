@@ -49,6 +49,28 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Sign in with GitHub OAuth
+  Future<bool> signInWithGitHub() async {
+    _setLoading(true);
+    _clearError();
+
+    try {
+      final success = await _authService.signInWithGitHub();
+      if (!success) {
+        _setError('GitHub sign-in was cancelled or failed');
+        _setLoading(false);
+        return false;
+      }
+      // OAuth redirects the user; profile loading happens on return via initialize()
+      _setLoading(false);
+      return true;
+    } catch (e) {
+      _setError(_parseError(e));
+      _setLoading(false);
+      return false;
+    }
+  }
+
   /// Sign out
   Future<void> signOut() async {
     _setLoading(true);

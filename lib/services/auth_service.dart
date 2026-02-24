@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:healthcare_saas/config/app_config.dart';
 
@@ -48,6 +49,15 @@ class AuthService {
   /// Sign out
   Future<void> signOut() async {
     await _client.auth.signOut();
+  }
+
+  /// Sign in with GitHub OAuth
+  Future<bool> signInWithGitHub() async {
+    final response = await _client.auth.signInWithOAuth(
+      OAuthProvider.github,
+      redirectTo: kIsWeb ? null : 'io.supabase.healthcare://login-callback/',
+    );
+    return response;
   }
 
   /// Reset password
